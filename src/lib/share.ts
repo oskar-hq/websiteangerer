@@ -155,3 +155,70 @@ export async function faviconIco() {
   });
   return Buffer.concat([head, ...pngs]);
 }
+
+/**
+ * LinkedIn-Banner 1584 × 396 (bzw. ×2 für scharfe Darstellung).
+ * Links bleibt Platz für das Profilbild, das LinkedIn unten links über das Banner legt.
+ * Mitte: Claim und Disziplinen. Rechts: der Orbit der Startseite, im Zentrum der blaue Hörer.
+ */
+export async function linkedinBanner(scale = 2) {
+  const W = 1584, H = 396;
+  const cx = 1300, cy = 196, rx = 240, ry = 112, base = 80;
+
+  const entries = (await Promise.all(orbit.map(async (o) => ({ ...o, entry: await client(o.client) }))))
+    .filter((o) => !o.entry.data.hidden);
+  const tiles = await Promise.all(entries.map(async (o, i) => {
+    const a = ((orbitAngle(i, entries.length) + 4) * Math.PI) / 180, z = Math.sin(a);
+    const depth = 0.72 + (z + 1) * 0.16;
+    return {
+      ...o, i, z,
+      x: cx + Math.cos(a) * rx, y: cy + z * ry,
+      w: base * o.s * depth,
+      opacity: 0.55 + (z + 1) * 0.225,
+      img: await tileImage(o.entry, 300),
+    };
+  }));
+  tiles.sort((a, b) => a.z - b.z);
+
+  // Hörer in der Mitte des Orbits
+  const call = 92, g = call * 0.46 / 24;
+
+  const S = scale;
+  const t1 = await text('Ein Name. Ein Anruf.', 44 * S, 650, C.fg);
+  const t2 = await text('Das Beste, was Deutschland zu bieten hat.', 22 * S, 450, C.muted);
+  const t3 = await text('Design · Video · Social Media · Management · Software · Consulting', 14 * S, 500, C.soft);
+  const t4 = await text('marvinangerer.de', 17 * S, 600, C.blue);
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * S}" height="${H * S}" viewBox="0 0 ${W} ${H}">
+    <defs>
+      <radialGradient id="b1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="b2"><stop offset="0" stop-color="#dcdce0"/><stop offset="1" stop-color="#dcdce0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="frame" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="gloss" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".36"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="tileShadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".15"/></filter>
+      <filter id="cardShadow" x="-60%" y="-60%" width="220%" height="260%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".16"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".06"/></filter>
+    </defs>
+    <rect width="${W}" height="${H}" fill="${C.bg}"/>
+    <circle cx="200" cy="0" r="520" fill="url(#b1)"/>
+    <circle cx="1450" cy="60" r="420" fill="url(#b2)"/>
+    <circle cx="820" cy="360" r="360" fill="url(#b1)"/>
+    <circle cx="40" cy="400" r="300" fill="url(#b2)"/>
+    ${tiles.filter((t) => t.z < 0).map((t) => `<g transform="translate(${f(t.x)} ${f(t.y)}) rotate(${t.r})" opacity="${f(t.opacity)}">${tileSvg(t.i, t.img, t.w)}</g>`).join('')}
+    <circle cx="${cx}" cy="${cy}" r="${call / 2 + 12}" fill="#fff" filter="url(#cardShadow)"/>
+    <circle cx="${cx}" cy="${cy}" r="${call / 2}" fill="#f2f2f4"/>
+    <path transform="translate(${f(cx - 12 * g)} ${f(cy - 12 * g)}) scale(${f(g)})" fill="${C.blue}" d="M19.23 15.26l-2.54-.29a1.99 1.99 0 0 0-1.64.57l-1.84 1.84a15.05 15.05 0 0 1-6.59-6.59l1.85-1.85c.43-.43.64-1.03.57-1.64l-.29-2.52a2 2 0 0 0-1.99-1.77H5.03c-1.13 0-2.07.94-2 2.07.53 8.54 7.36 15.36 15.89 15.89 1.13.07 2.07-.87 2.07-2v-1.73c.01-1.01-.75-1.86-1.76-1.98Z"/>
+    ${tiles.filter((t) => t.z >= 0).map((t) => `<g transform="translate(${f(t.x)} ${f(t.y)}) rotate(${t.r})" opacity="${f(t.opacity)}">${tileSvg(t.i, t.img, t.w)}</g>`).join('')}
+  </svg>`;
+
+  // Textblock: beginnt rechts vom Profilbild-Bereich, vertikal mittig
+  const left = Math.round(470 * S);
+  const gap1 = 10 * S, gap2 = 22 * S, gap3 = 8 * S;
+  const blockH = t1.h + gap1 + t2.h + gap2 + t3.h + gap3 + t4.h;
+  let top = Math.round((H * S - blockH) / 2);
+  const layers = [] as { input: Buffer; left: number; top: number }[];
+  for (const [t, gap] of [[t1, gap1], [t2, gap2], [t3, gap3], [t4, 0]] as const) {
+    layers.push({ input: t.png, left, top });
+    top += t.h + gap;
+  }
+  return sharp(Buffer.from(svg)).composite(layers).png().toBuffer();
+}

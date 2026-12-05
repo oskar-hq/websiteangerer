@@ -16,7 +16,7 @@ export const site = {
 export const seo = {
   title: 'Marvin Angerer – Design, Video & Social Media aus Köln',
   description:
-    'Thumbnails, Videos, Social Media und Creator-Booking: Marvin Angerer aus Köln liefert mit seinem Netzwerk für Red Bull, Netflix & Papaplatte. Ein Anruf genügt.',
+    'Thumbnails, Videos, Social Media und Creator-Booking: Marvin Angerer aus Köln und sein Netzwerk haben schon für Red Bull, Netflix & Papaplatte gearbeitet. Ein Anruf genügt.',
 };
 
 /**

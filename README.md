@@ -16,7 +16,7 @@ npm run build    # -> dist/
 - **Kontakt & Disziplinen:** `src/site.config.ts` (Name, Disziplinen, Rückruf-Formular: Web3Forms-Access-Key unter `callback.accessKey`)
 - **Marken & Creator:** eine JSON-Datei pro Eintrag in `src/content/clients/` (`tier: 1` = Headliner).
   Logos in Originalfarben unter `public/logos/`, Creator-Fotos unter `src/assets/people/`.
-  Die Detailansicht („Unser Netzwerk arbeitet für …“) zeigt `items` (Leistung, Profi, Disziplin) und `works`.
+  Die Detailansicht („Unser Netzwerk hat für … gearbeitet.“) zeigt `items` (Leistung, Profi, Disziplin) und `works`.
   **Vorübergehend ausblenden:** `"hidden": true` in die JSON-Datei – Eintrag verschwindet aus Logo-Wand, Orbit, Zähler und Teilen-Bild.
   Wieder einblenden: Zeile löschen oder auf `false` setzen.
 - **Arbeiten:** eine Datei pro Arbeit in `src/content/works/*.md`
@@ -49,6 +49,8 @@ Wird alles beim Build erzeugt – nichts von Hand pflegen:
   `src/lib/orbit.ts` um die Kontaktkarte. Neue Marken im Orbit erscheinen automatisch auch im Bild.
 - `favicon.ico` (16/32/48 px), `icons/favicon-48.png`/`-96.png` (Google, WhatsApp, Browser) sowie
   `icons/180.png`, `192.png`, `512.png` und `site.webmanifest` (Homescreen) – alles aus `public/favicon.svg` (blauer Hörer).
+- `linkedin-banner.png` (3168 × 792 = doppelte Auflösung von 1584 × 396, `linkedinBanner()` in `src/lib/share.ts`): LinkedIn-Titelbild mit Claim und Orbit;
+  links frei für das Profilbild. Herunterladen unter https://marvinangerer.de/linkedin-banner.png.
 - `sitemap.xml` (listet jede Seite unter `src/pages/*.astro` automatisch) und `robots.txt` mit Verweis darauf.
 - Meta-Tags (Open Graph, Twitter Card, Canonical) und strukturierte Daten (schema.org: WebSite + Person)
   setzt `src/layouts/Base.astro`.

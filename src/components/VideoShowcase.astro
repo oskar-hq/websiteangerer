@@ -1,0 +1,82 @@
+---
+/**
+ * Videos: ein großes 16:9-Video vorne, daneben Reels im 9:16-Format.
+ * Auf der Seite laufen stumme Vorschauen in Schleife; Klick öffnet die Lightbox mit Ton.
+ * VORSCHAU: Bilder sind Platzhalter, bis echte Videos da sind.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import main from '../assets/works/therace-folge-5.jpg';
+import r1 from '../assets/works/papaplatte-hotdog.jpg';
+import r2 from '../assets/works/itvstudios-koro-eisblock.webp';
+import r3 from '../assets/works/dave-singapur.webp';
+const reels = [
+  { img: r1, client: 'Papaplatte', kind: 'Reel', t: '0:38' },
+  { img: r2, client: 'ITV Studios', kind: 'Short', t: '0:52' },
+  { img: r3, client: 'Dave', kind: 'Reel', t: '0:29' },
+];
+---
+<div class="vids mt-10 md:mt-16">
+  <div class="mb-4 flex items-baseline justify-between px-1 md:mb-5">
+    <span class="font-mono text-[11px] text-muted">VIDEOS · TON AN MIT KLICK</span>
+    <span class="font-mono text-[11px] text-muted">04</span>
+  </div>
+  <div class="vid-grid">
+    <figure class="work card m-0 vid-main" data-tilt>
+      <span data-tilt-el class="work-frame">
+        <span class="work-inner aspect-video">
+          <Image src={main} alt="" widths={[700, 1100]} sizes="(min-width: 768px) 60vw, 94vw" class="size-full object-cover" />
+          <span class="vid-live"><span class="vid-dot"></span>Vorschau läuft</span>
+          <span class="work-play vid-play" aria-hidden="true"><Icon name="play" size={24} /></span>
+          <span class="vid-time">2:14</span>
+        </span>
+      </span>
+      <figcaption class="mt-3 flex justify-between px-1 text-[13px]"><span class="font-semibold">THE RACE</span><span class="text-[12px] text-muted">Trailer · 16:9</span></figcaption>
+    </figure>
+    <div class="vid-reels no-scrollbar">
+      {reels.map((r) => (
+        <figure class="work card m-0" data-tilt>
+          <span data-tilt-el class="work-frame">
+            <span class="work-inner" style="aspect-ratio:9/16">
+              <Image src={r.img} alt="" widths={[300, 500]} sizes="(min-width: 768px) 13vw, 42vw" class="size-full object-cover" />
+              <span class="work-play" aria-hidden="true"><Icon name="play" size={18} /></span>
+              <span class="vid-time">{r.t}</span>
+            </span>
+          </span>
+          <figcaption class="mt-3 flex justify-between gap-2 px-1 text-[12px]"><span class="truncate font-semibold">{r.client}</span><span class="text-muted">{r.kind}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .vid-grid { display: grid; gap: 14px; }
+  @media (min-width: 768px) { .vid-grid { grid-template-columns: 1.55fr 1fr; align-items: start; gap: 20px; } }
+  .vid-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 767px) { .vid-reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; } .vid-reels > * { flex: 0 0 42%; scroll-snap-align: start; } }
+  .vid-time, .vid-live {
+    position: absolute; bottom: 10px; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+    border-radius: 999px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg);
+    background: rgb(255 255 255 / 0.78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  }
+  .vid-time { right: 10px; }
+  .vid-live { left: 10px; }
+  .vid-dot { width: 7px; height: 7px; border-radius: 99px; background: #ff3b30; box-shadow: 0 0 0 3px rgb(255 59 48 / 0.2); }
+  .work { display: block; cursor: pointer; }
+  .work-frame {
+    display: block; padding: 6px; border-radius: 30px;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.35));
+    box-shadow: inset 0 1px 0.5px #fff, 0 0 0 0.5px rgb(255 255 255 / 0.8), 0 18px 40px -18px rgb(0 0 0 / 0.3);
+  }
+  .vid-reels .work-frame { border-radius: 26px; }
+  .work-inner { position: relative; display: block; overflow: hidden; border-radius: 24px; background: #e9e9ec; }
+  .vid-reels .work-inner { border-radius: 20px; }
+  .work-play {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 999px; color: var(--fg); padding-left: 3px;
+    background: rgb(255 255 255 / 0.7); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: inset 0 1px 0.5px #fff, 0 10px 30px -10px rgb(0 0 0 / 0.4);
+  }
+  .vid-play { width: 60px; height: 60px; }
+  @media (min-width: 768px) { .vid-play { width: 76px; height: 76px; } }
+</style>

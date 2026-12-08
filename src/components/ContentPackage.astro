@@ -1,0 +1,56 @@
+---
+/**
+ * Content-Komplettpaket: Strategie → Planung → Erstellung, mit Beispielkunde.
+ */
+import { withBase } from '../lib/works';
+const steps = [
+  { n: '01', t: 'Strategie', l: 'Ziele, Zielgruppe, Kanäle und Formate. Was soll der Content leisten, und für wen?' },
+  { n: '02', t: 'Planung', l: 'Redaktionsplan, Themen und Termine. Jeder weiß, was wann wo erscheint.' },
+  { n: '03', t: 'Erstellung', l: 'Dreh, Schnitt, Design und Texte aus dem Netzwerk. Fertig zum Posten.' },
+];
+---
+<section id="content" class="mx-auto max-w-[1440px] px-3 pt-28 md:px-7 md:pt-44">
+  <div class="flex items-end justify-between gap-6">
+    <h2 class="text-[clamp(2.6rem,12vw,3.2rem)] font-semibold leading-[0.98] tracking-[-0.05em] md:text-[min(5.2vw,4.6rem)]">
+      <span class="line-mask"><span data-line>Content,</span></span>
+      <span class="line-mask"><span data-line style="--d:90ms" class="text-soft">komplett aus einer Hand.</span></span>
+    </h2>
+    <span data-reveal style="--d:200ms" class="hidden pb-2 font-mono text-[11px] text-muted md:block">DAS KOMPLETTPAKET</span>
+  </div>
+  <p data-reveal class="mt-6 max-w-[52ch] text-[15px] leading-[1.6] text-muted md:mt-8 md:text-[17px]">
+    Von der ersten Idee bis zum fertigen Post: Marvin übernimmt Content-Strategie, Contentplanung und Content-Erstellung.
+    Ein Ansprechpartner statt drei Agenturen.
+  </p>
+  <ol class="pkg mt-10 grid list-none gap-2 rounded-[36px] p-2 md:mt-14 md:grid-cols-3">
+    {steps.map((s, i) => (
+      <li data-reveal style={`--d:${i * 90}ms`} class="pkg-step relative rounded-[28px] p-6 md:p-8">
+        <span class="font-mono text-[11px] text-muted">{s.n}</span>
+        <p class="mt-10 mb-0 text-[clamp(2rem,9vw,2.4rem)] leading-[1.05] font-semibold tracking-[-0.045em] md:mt-16 md:text-[min(3.4vw,3rem)]">{s.t}</p>
+        <p class="mt-3 mb-0 max-w-[32ch] text-[14px] leading-[1.55] text-muted md:text-[15px]">{s.l}</p>
+        {i < steps.length - 1 && <span class="pkg-arrow max-md:hidden" aria-hidden="true">→</span>}
+      </li>
+    ))}
+  </ol>
+  <div data-reveal class="glass-chip mt-4 flex flex-col gap-3 rounded-[28px] px-5 py-4 md:flex-row md:items-center md:justify-between md:rounded-full md:py-3 md:pr-3 md:pl-6">
+    <span class="flex items-center gap-4 text-[14px] md:text-[15px]">
+      <img src={withBase('logos/dzbank.svg')} alt="DZ BANK" class="h-5 w-auto md:h-6" />
+      <span><strong class="font-semibold">Zum Beispiel die DZ BANK:</strong> <span class="text-muted">Strategie, Redaktionsplan und Produktion laufen über Marvin.</span></span>
+    </span>
+    <a href="#kontakt" class="btn inline-flex h-11 shrink-0 items-center self-start px-5 text-[14px] font-semibold md:self-auto">Paket anfragen →</a>
+  </div>
+</section>
+<style>
+  .pkg {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.25));
+    -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: inset 0 1px 0.5px #fff, 0 0 0 0.5px rgb(255 255 255 / 0.8), 0 24px 60px -30px rgb(0 0 0 / 0.3);
+  }
+  .pkg-step { background: rgb(255 255 255 / 0.55); box-shadow: inset 0 1px 0.5px #fff, 0 8px 24px -14px rgb(0 0 0 / 0.25); }
+  @media (max-width: 767px) { .pkg-arrow { display: none !important; } }
+  .pkg-arrow {
+    position: absolute; right: -19px; top: 50%; translate: 0 -50%; z-index: 2;
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px;
+    background: #fff; color: var(--blue, #007aff); font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.3);
+  }
+</style>

@@ -14,6 +14,8 @@ import StickyCall from '../components/StickyCall.astro';
 import CallButton from '../components/CallButton.astro';
 import ContactCard from '../components/ContactCard.astro';
 import Icon from '../components/Icon.astro';
+import ContentPackage from '../components/ContentPackage.astro';
+import VideoShowcase from '../components/VideoShowcase.astro';
 import { site, disciplines, searches } from '../site.config';
 import { orbit as orbitList, orbitAngle } from '../lib/orbit';
 import { getWorks, withBase, disciplineLabel, countBy, videoSource } from '../lib/works';
@@ -133,7 +135,7 @@ const h1 = 'text-[clamp(2.6rem,12vw,3.2rem)] font-semibold leading-[0.98] tracki
 
       <div data-hero-foot class="absolute inset-x-3 bottom-[104px] flex items-end justify-between md:inset-x-7 md:bottom-12">
         <div>
-        <p data-reveal style="--d:800ms" class="mb-3 font-mono text-[11px] leading-[1.5] text-muted md:mb-4"><span class="block md:inline">DESIGN · VIDEO · SOCIAL MEDIA<span class="max-md:hidden"> · </span></span><span class="block md:inline">CREATOR-MANAGEMENT · AUS KÖLN</span></p>
+        <p data-reveal style="--d:800ms" class="mb-3 font-mono text-[11px] leading-[1.5] text-muted md:mb-4"><span class="block md:inline">DESIGN · VIDEO · CONTENT<span class="max-md:hidden"> · </span></span><span class="block md:inline">CREATOR-MANAGEMENT · AUS KÖLN</span></p>
         <h1 class={h1}>
           <span class="line-mask"><span data-line style="--d:900ms">Ein Name,</span></span>
           <span class="line-mask"><span data-line style="--d:1000ms" class="text-soft">ein Anruf.</span></span>
@@ -185,6 +187,8 @@ const h1 = 'text-[clamp(2.6rem,12vw,3.2rem)] font-semibold leading-[0.98] tracki
       ))}
     </section>
 
+    <ContentPackage />
+
     <!-- ARBEITEN -->
     <section id="arbeiten" class="mx-auto max-w-[1440px] px-3 pt-28 md:px-7 md:pt-44">
       <h2 class={h1}>
@@ -206,6 +210,7 @@ const h1 = 'text-[clamp(2.6rem,12vw,3.2rem)] font-semibold leading-[0.98] tracki
           ))}
         </div>
       </div>
+      <VideoShowcase />
       <!-- Masonry: jede Arbeit im eigenen Format (Poster hoch, Thumbnail quer, Reel 9:16 gekappt).
            Eine Reihe (row) teilt das Masonry: davor ein Raster, dann die Reihe über volle Breite, dann der Rest -->
       <div data-works class="mt-10 md:mt-16">
@@ -293,7 +298,7 @@ const h1 = 'text-[clamp(2.6rem,12vw,3.2rem)] font-semibold leading-[0.98] tracki
           das schon für Red Bull, Netflix, ITV Studios, Papaplatte und Gronkh gearbeitet hat.
         </p>
         <p>
-          Bei ihm bekommst du Thumbnails, Plakate und Key Visuals, Videoproduktion und Schnitt, Social-Media-Betreuung,
+          Bei ihm bekommst du Thumbnails, Plakate und Key Visuals, Videoproduktion und Schnitt, Content-Strategie, Contentplanung und Content-Erstellung als Komplettpaket, Social-Media-Betreuung,
           Creator-Management und Booking, KI-Tools für Outreach sowie Beratung zu Content-Strategie und Sales.
           Du rufst einmal an, Marvin stellt das Team zusammen.
         </p>

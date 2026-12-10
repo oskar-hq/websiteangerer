@@ -44,7 +44,7 @@ export const callback = {
 export const disciplines = [
   { id: 'design', label: 'Design', line: 'Plakate, Key Visuals, Thumbnails, Corporate Design.' },
   { id: 'video', label: 'Video', line: 'Produktion, Schnitt, Live-Produktion.' },
-  { id: 'social', label: 'Social Media', line: 'Formate, Content-Pläne, laufende Betreuung.' },
+  { id: 'social', label: 'Content & Social', line: 'Content-Strategie, Contentplanung und -Erstellung. Das Komplettpaket.' },
   { id: 'management', label: 'Management', line: 'Vermittlung in die Creator-Welt, Booking, Events.' },
   { id: 'software', label: 'Software', line: 'KI & Optimierung für Outreach und Operatives – Ylva Labs.' },
   { id: 'consulting', label: 'Consulting', line: 'Social-Media-Content-Strategie, Business Development für Kreativ-Dienstleister, Sales.' },

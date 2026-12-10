@@ -15,7 +15,6 @@ import CallButton from '../components/CallButton.astro';
 import ContactCard from '../components/ContactCard.astro';
 import Icon from '../components/Icon.astro';
 import ContentPackage from '../components/ContentPackage.astro';
-import VideoShowcase from '../components/VideoShowcase.astro';
 import { site, disciplines, searches } from '../site.config';
 import { orbit as orbitList, orbitAngle } from '../lib/orbit';
 import { getWorks, withBase, disciplineLabel, countBy, videoSource } from '../lib/works';
@@ -61,6 +60,7 @@ const workData = await Promise.all(
 
 const menu = [
   { label: 'Netzwerk', href: '#netzwerk', count: `${pad2(clients.length)}+` },
+  { label: 'Content', href: '#content', count: '01–03' },
   { label: 'Arbeiten', href: '#arbeiten', count: pad2(works.length) },
   { label: 'Disziplinen', href: '#disziplinen', count: pad2(disciplines.length) },
   { label: 'Kontakt', href: '#kontakt', count: '→' },
@@ -210,7 +210,6 @@ const h1 = 'text-[clamp(2.6rem,12vw,3.2rem)] font-semibold leading-[0.98] tracki
           ))}
         </div>
       </div>
-      <VideoShowcase />
       <!-- Masonry: jede Arbeit im eigenen Format (Poster hoch, Thumbnail quer, Reel 9:16 gekappt).
            Eine Reihe (row) teilt das Masonry: davor ein Raster, dann die Reihe über volle Breite, dann der Rest -->
       <div data-works class="mt-10 md:mt-16">
